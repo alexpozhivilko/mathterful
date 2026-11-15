@@ -1,0 +1,604 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Математика в жизни · 7 класс</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-width column on squared exercise-book paper; each screen is one sheet; the result prints as a till receipt */
+:root{
+  --paper:#f1f4f9;
+  --grid:#dce4ef;
+  --sheet:#ffffff;
+  --ink:#16203a;
+  --ink-soft:#56627d;
+  --line:#d3dae7;
+  --pen:#2644c8;
+  --pen-soft:#e8ecfc;
+  --red:#c63a2c;
+  --red-soft:#fbe9e6;
+  --ok:#1c7d46;
+  --ok-soft:#e2f2e8;
+  --marker:#ffe25e;
+  --marker-ink:#201c05;
+  --marker-field:#fff8d6;
+  --receipt:#fffdf5;
+  --receipt-ink:#27241e;
+  --receipt-faint:#968f7d;
+  --r-ok:#1c7643;
+  --r-bad:#bf3527;
+  --shadow:rgba(22,32,58,.16);
+  --f-display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1422; --grid:#172036; --sheet:#151d31; --ink:#e7ebf5; --ink-soft:#98a3bd; --line:#2a3552;
+    --pen:#93a6ff; --pen-soft:#1f2a50; --red:#ff8a7a; --red-soft:#3b1f22; --ok:#62d394; --ok-soft:#143022;
+    --shadow:rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1422; --grid:#172036; --sheet:#151d31; --ink:#e7ebf5; --ink-soft:#98a3bd; --line:#2a3552;
+  --pen:#93a6ff; --pen-soft:#1f2a50; --red:#ff8a7a; --red-soft:#3b1f22; --ok:#62d394; --ok-soft:#143022;
+  --shadow:rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:17px;
+  line-height:1.5;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{
+  max-width:560px; margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:18px 56px;
+}
+:focus-visible{outline:3px solid var(--pen); outline-offset:2px}
+
+/* top bar */
+.topbar{display:flex; justify-content:space-between; gap:12px; font:600 12px var(--f-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); padding-bottom:10px; border-bottom:1px solid var(--line)}
+
+/* start */
+.display{font-family:var(--f-display); font-weight:700; font-size:clamp(28px, 8.4vw, 44px); line-height:1.08; letter-spacing:-.01em; text-wrap:balance; margin:22px 0 12px}
+.lead{font-size:18px; color:var(--ink-soft); margin:0; max-width:34em}
+.eyebrow{font:600 12px var(--f-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin:26px 0 10px}
+.scenes{list-style:none; padding:0; margin:0 0 26px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px}
+.scenes li{display:grid; grid-template-columns:auto 1fr; column-gap:8px; line-height:1.25; min-width:0}
+.scenes .n{grid-row:span 2; font:600 12px var(--f-mono); color:var(--pen); padding-top:3px}
+.scenes b{font-weight:600; font-size:15px}
+.scenes span:last-child{font-size:13px; color:var(--ink-soft)}
+
+.sheet{background:var(--sheet); border:1px solid var(--line); border-radius:6px; padding:22px 20px; box-shadow:0 12px 30px -20px var(--shadow)}
+.label{display:block; font:600 15px var(--f-body); margin:0 0 8px; padding:0}
+.label i{font-style:normal; font-weight:400; color:var(--ink-soft); font-size:13px; margin-left:4px}
+.text-in{width:100%; font:500 18px var(--f-body); padding:12px 14px; border:1.5px solid var(--line); border-radius:8px; background:var(--sheet); color:var(--ink)}
+.text-in:focus{border-color:var(--pen); outline:none}
+.text-in::placeholder{color:var(--ink-soft); opacity:.7}
+fieldset{border:0; padding:0; margin:20px 0 0; min-width:0}
+.grades{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+.grades button{appearance:none; height:48px; border:1.5px solid var(--line); border-radius:8px; background:var(--sheet); color:var(--ink); font:600 16px var(--f-display); cursor:pointer; padding:0}
+.grades button[aria-pressed="true"]{background:var(--pen); border-color:var(--pen); color:var(--sheet)}
+
+.btn{appearance:none; border:0; border-radius:10px; font:600 17px var(--f-body); padding:14px 20px; min-height:52px; cursor:pointer; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform .12s ease, opacity .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink); color:var(--sheet)}
+.btn-primary:disabled{opacity:.38; cursor:not-allowed; transform:none}
+.btn-ghost{background:transparent; color:var(--ink-soft); border:1.5px solid var(--line)}
+.btn-wide{width:100%}
+#startBtn{margin-top:22px}
+.hint{min-height:1.4em; margin:10px 0 0; font-size:14px; color:var(--red)}
+.hint--soft{color:var(--ink-soft); text-align:center}
+.fineprint{font-size:13px; color:var(--ink-soft); margin:16px 0 0; line-height:1.45}
+.center{text-align:center}
+
+/* quiz */
+.qhead{display:flex; align-items:center; gap:14px; margin:18px 0 14px}
+.count{font:600 13px var(--f-mono); white-space:nowrap}
+.count span{color:var(--ink-soft); font-weight:400}
+.bar{flex:1; display:grid; grid-template-columns:repeat(10,1fr); gap:4px}
+.bar span{height:6px; border-radius:2px; background:var(--line)}
+.bar .done{background:var(--ink)}
+.bar .now{background:var(--pen)}
+.scene{font:600 12px var(--f-mono); text-transform:uppercase; letter-spacing:.1em; color:var(--pen)}
+.qtext{font:600 21px/1.35 var(--f-body); margin:8px 0 0; text-wrap:pretty}
+
+.card{margin-top:18px; padding:14px 16px; border-radius:6px; font-size:15px; position:relative}
+.card-title{font:600 12px var(--f-mono); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px}
+.card dl{margin:0; display:grid; gap:5px}
+.row{display:flex; align-items:baseline}
+.row dt{flex:1; display:flex; align-items:baseline; min-width:0}
+.row dt::after{content:""; flex:1 0 14px; border-bottom:1.5px dotted currentColor; opacity:.35; margin:0 8px; transform:translateY(-.3em)}
+.row dd{margin:0; font-family:var(--f-mono); font-weight:600; white-space:nowrap}
+mark.q{background:var(--marker); color:var(--marker-ink); padding:0 .5em; border-radius:3px}
+.card--ticket{background:var(--pen-soft); color:var(--ink); padding-inline:26px; border-radius:8px;
+  -webkit-mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.card--ticket .card-title{color:var(--pen)}
+.card--plain{background:var(--paper); border:1px solid var(--line)}
+.grade-badge{display:inline-block; vertical-align:.32em; margin-left:.15em; padding:.18em .5em .14em; border-radius:10px; background:var(--marker); color:var(--marker-ink); font-size:.42em; letter-spacing:0; white-space:nowrap}
+.fig{display:block; width:100%; max-width:320px; margin:18px auto 0; height:auto}
+
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{appearance:none; display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:13px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--sheet); color:var(--ink); font:500 17px var(--f-body); cursor:pointer}
+.opt .letter{flex:none; width:30px; height:30px; display:grid; place-items:center; border:1.5px solid var(--ink-soft); border-radius:50%; font:600 14px var(--f-mono); color:var(--ink-soft)}
+.opt[aria-pressed="true"]{border-color:var(--pen); background:var(--pen-soft)}
+.opt[aria-pressed="true"] .letter{background:var(--pen); border-color:var(--pen); color:var(--sheet)}
+
+.num-label{display:block; margin-top:22px; font:600 12px var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft)}
+.num{display:flex; align-items:baseline; gap:10px; margin-top:4px; border-bottom:2px solid var(--ink); padding-bottom:2px}
+.num:focus-within{border-color:var(--pen)}
+.num input{flex:1; min-width:0; border:0; background:transparent; font:600 30px var(--f-mono); color:var(--pen); padding:4px 0; outline:none}
+.num input::placeholder{color:var(--ink-soft); opacity:.45; font-weight:400}
+.num .unit{font:500 18px var(--f-body); color:var(--ink-soft); white-space:nowrap}
+.sign{appearance:none; flex:none; align-self:center; border:1.5px solid var(--line); background:var(--sheet); color:var(--ink); border-radius:8px; font:600 16px var(--f-mono); padding:8px 10px; cursor:pointer}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+.actions .btn-primary{flex:1 1 60%}
+.actions .btn-ghost{flex:0 0 auto}
+
+/* result */
+.res-title{font:700 clamp(24px,6.6vw,34px)/1.12 var(--f-display); text-wrap:balance; margin:22px 0 6px}
+.res-sub{color:var(--ink-soft); margin:0 0 22px}
+.receipt-shadow{max-width:360px; margin:0 auto 34px; filter:drop-shadow(0 0 1px var(--receipt-faint)) drop-shadow(0 12px 16px var(--shadow))}
+.receipt-clip{padding-bottom:8px; animation:print 1.3s cubic-bezier(.25,.8,.25,1) both}
+.receipt{position:relative; background:var(--receipt); color:var(--receipt-ink); font:400 13px/1.65 var(--f-mono); padding:18px 18px 12px; font-variant-numeric:tabular-nums}
+.zz::after{content:""; position:absolute; left:0; right:0; top:100%; height:7px; background:var(--receipt);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M0 0h12L6 7z'/%3E%3C/svg%3E") 0 0/12px 7px repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M0 0h12L6 7z'/%3E%3C/svg%3E") 0 0/12px 7px repeat-x}
+.r-center{text-align:center}
+.r-brand{font:700 18px var(--f-display); letter-spacing:.14em}
+.r-sep{border-top:1px dashed var(--receipt-faint); margin:10px 0}
+.r-meta{display:flex; justify-content:space-between; gap:4px 12px; flex-wrap:wrap}
+.r-items{list-style:none; margin:0; padding:0; display:grid; gap:2px}
+.r-items li{display:flex; align-items:baseline; gap:8px}
+.r-name{min-width:0}
+.r-dots{flex:1; min-width:10px; border-bottom:1.5px dotted var(--receipt-faint); transform:translateY(-4px)}
+.r-g{color:var(--receipt-faint); font-size:11px; white-space:nowrap}
+.r-mark{width:1.2em; text-align:center; font-weight:700}
+.r-mark.ok{color:var(--r-ok)} .r-mark.bad{color:var(--r-bad)} .r-mark.skip{color:var(--receipt-faint)}
+.r-line{display:flex; justify-content:space-between; gap:12px}
+.r-total{display:flex; justify-content:space-between; font-weight:700; font-size:18px; margin:2px 0 4px}
+.r-barcode{display:flex; justify-content:center; height:40px; margin:8px 0 6px; overflow:hidden}
+.r-barcode i{display:block; height:100%; background:var(--receipt-ink)}
+.r-foot{text-align:center; letter-spacing:.06em}
+
+.block-title{font:700 19px/1.25 var(--f-display); margin:0 0 12px; text-wrap:balance}
+.summary p{margin:0 0 10px}
+.summary b{font-weight:600}
+.sub{font:600 12px var(--f-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin:18px 0 6px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
+.chip{font-size:14px; font-weight:500; padding:6px 12px; border-radius:999px}
+.chip--gap{background:var(--red-soft); color:var(--red)}
+.chip--next{background:var(--pen-soft); color:var(--pen)}
+.note{font-size:14px; color:var(--ink-soft); margin:8px 0 0}
+
+.cta{background:var(--marker); color:var(--marker-ink); border-radius:6px; padding:24px 20px; margin:22px 0}
+.cta h2{font:700 clamp(22px,6vw,28px)/1.15 var(--f-display); margin:0 0 10px; text-wrap:balance}
+.cta p{margin:0 0 14px}
+.cta label{display:block; font:600 12px var(--f-mono); text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px}
+.cta textarea{width:100%; resize:vertical; min-height:9.5em; background:var(--marker-field); color:var(--marker-ink); border:1.5px dashed var(--marker-ink); border-radius:6px; font:400 14px/1.5 var(--f-mono); padding:12px}
+.cta-actions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px}
+.btn-cta{background:var(--marker-ink); color:var(--marker)}
+.btn-cta-alt{background:transparent; color:var(--marker-ink); border:1.5px solid var(--marker-ink)}
+.linkbtn{grid-column:1/-1; appearance:none; background:none; border:0; padding:6px 0; font:600 15px var(--f-body); color:var(--marker-ink); text-decoration:underline; text-underline-offset:3px; cursor:pointer; justify-self:center}
+.cta .status{min-height:1.4em; font-size:14px; font-weight:500; margin:8px 0 0}
+.handles{display:grid; gap:2px; margin:12px 0 0; padding-top:12px; border-top:1px dashed var(--marker-ink); font:600 13px var(--f-mono)}
+.handles span{user-select:all}
+
+.review{padding:4px 20px}
+.rv{border-bottom:1px solid var(--line)}
+.rv:last-child{border-bottom:0}
+.rv summary{list-style:none; display:flex; align-items:center; gap:12px; padding:14px 0; cursor:pointer}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary::after{content:"+"; font:600 18px var(--f-mono); color:var(--ink-soft); width:14px; text-align:center}
+.rv[open] summary::after{content:"−"}
+.rv-n{font:600 12px var(--f-mono); color:var(--ink-soft)}
+.rv-t{flex:1; min-width:0; font-size:15px; line-height:1.3}
+.rv-t b{font-weight:600}
+.rv-t span{color:var(--ink-soft)}
+.rv-m{flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:14px}
+.rv-m.ok{background:var(--ok-soft); color:var(--ok)}
+.rv-m.bad{background:var(--red-soft); color:var(--red)}
+.rv-m.skip{background:var(--line); color:var(--ink-soft)}
+.rv-body{padding:0 0 16px 30px; font-size:15px}
+.rv-body p{margin:0 0 8px}
+.rv-q{color:var(--ink-soft)}
+.rv-a b{font-weight:600}
+.after{display:grid; gap:12px; margin-top:22px}
+
+@keyframes rise{from{transform:translateY(8px); opacity:.4} to{transform:none; opacity:1}}
+.enter{animation:rise .3s ease-out}
+@keyframes print{from{clip-path:inset(0 0 100% 0); transform:translateY(-14px)} to{clip-path:inset(0 0 0 0); transform:none}}
+@media (prefers-reduced-motion: reduce){ .enter,.receipt-clip{animation:none} .btn{transition:none} }
+@media (max-width:370px){ .qtext{font-size:19px} .sheet{padding:20px 16px} .grades button{font-size:14px} .cta-actions{grid-template-columns:1fr} }
+</style>
+
+<div class="wrap">
+  <header class="topbar"><span>@mathterful</span><span>Проверка · 7 класс</span></header>
+
+  <section id="screen-start">
+    <h1 class="display">Математика в&nbsp;жизни <span class="grade-badge">7&nbsp;класс</span></h1>
+    <p class="lead">10 задач из жизни семиклассника: распродажа, такси, копилка, крыша дома и лестница у стены. Темы 5–7 класса и две задачи на опережение из 8-го. Займёт 15–20 минут. Возьми листок и ручку, калькулятор не&nbsp;понадобится.</p>
+    <p class="eyebrow">Что внутри</p>
+    <ol class="scenes" id="scenes"></ol>
+    <div class="sheet">
+      <label class="label" for="name">Как тебя зовут? <i>необязательно</i></label>
+      <input class="text-in" id="name" type="text" maxlength="30" autocomplete="given-name" placeholder="Имя">
+      <button type="button" id="startBtn" class="btn btn-primary btn-wide">Начать проверку</button>
+      <p class="hint hint--soft" id="startHint">10 задач · примерно 20 минут</p>
+    </div>
+    <p class="fineprint">Для родителей: в конце — уровень по классам, пробелы по программе 7 класса и разбор каждой задачи.</p>
+  </section>
+
+  <section id="screen-quiz" hidden></section>
+  <section id="screen-result" hidden></section>
+</div>
+
+<script>
+(function(){
+  /* Контакты для записи на урок */
+  var CONFIG = {
+    whatsapp: '972515097499', whatsappLabel: '+972 51-509-7499',
+    telegram: 'mathterful_adminbot'
+  };
+  var S = ' ';
+  var LETTERS = ['А','Б','В','Г'];
+
+  var PIGGY = '<svg class="fig" viewBox="0 0 300 206" role="img" aria-label="График: в начале в копилке 120, через 4 недели 280. Деньги растут равномерно">'+
+    '<g style="stroke:var(--line);stroke-width:1">'+
+      '<line x1="44" y1="135" x2="284" y2="135"/><line x1="44" y1="100" x2="284" y2="100"/><line x1="44" y1="65" x2="284" y2="65"/><line x1="44" y1="30" x2="284" y2="30"/>'+
+      '<line x1="84" y1="22" x2="84" y2="170"/><line x1="124" y1="22" x2="124" y2="170"/><line x1="164" y1="22" x2="164" y2="170"/><line x1="204" y1="22" x2="204" y2="170"/><line x1="244" y1="22" x2="244" y2="170"/><line x1="284" y1="22" x2="284" y2="170"/></g>'+
+    '<g style="stroke:var(--ink);stroke-width:2;stroke-linecap:round"><line x1="44" y1="170" x2="290" y2="170"/><line x1="44" y1="170" x2="44" y2="16"/></g>'+
+    '<g style="fill:var(--ink-soft);font:600 11px var(--f-mono)" text-anchor="end"><text x="38" y="174">0</text><text x="38" y="139">100</text><text x="38" y="104">200</text><text x="38" y="69">300</text><text x="38" y="34">400</text></g>'+
+    '<g style="fill:var(--ink-soft);font:600 11px var(--f-mono)" text-anchor="middle"><text x="84" y="186">1</text><text x="124" y="186">2</text><text x="164" y="186">3</text><text x="204" y="186">4</text><text x="244" y="186">5</text><text x="284" y="186">6</text><text x="164" y="203">недели</text></g>'+
+    '<text x="50" y="14" style="fill:var(--ink-soft);font:600 11px var(--f-mono)">₪</text>'+
+    '<line x1="44" y1="128" x2="284" y2="44" style="stroke:var(--pen);stroke-width:3;stroke-linecap:round"/>'+
+    '<circle cx="44" cy="128" r="5" style="fill:var(--pen)"/><circle cx="204" cy="72" r="5" style="fill:var(--pen)"/>'+
+    '<text x="54" y="150" style="fill:var(--ink);font:700 13px var(--f-mono)">120</text>'+
+    '<text x="196" y="62" text-anchor="end" style="fill:var(--ink);font:700 13px var(--f-mono)">280</text></svg>';
+
+  var ROOF = '<svg class="fig" viewBox="0 0 300 176" role="img" aria-label="Дом с симметричной двускатной крышей. Угол у конька 110 градусов, угол ската к горизонтали неизвестен">'+
+    '<rect x="62" y="92" width="176" height="70" style="fill:var(--pen-soft);stroke:var(--ink);stroke-width:2.5"/>'+
+    '<rect x="132" y="118" width="36" height="44" rx="3" style="fill:none;stroke:var(--ink);stroke-width:2"/>'+
+    '<path d="M40 92 L150 15 L260 92 Z" style="fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round"/>'+
+    '<path d="M133.6 26.5 A20 20 0 0 0 166.4 26.5" style="fill:none;stroke:var(--pen);stroke-width:2.5"/>'+
+    '<text x="150" y="60" text-anchor="middle" style="fill:var(--pen);font:700 14px var(--f-mono)">110°</text>'+
+    '<path d="M68 92 A28 28 0 0 0 62.9 75.9" style="fill:none;stroke:var(--red);stroke-width:2.5"/>'+
+    '<text x="84" y="88" text-anchor="middle" style="fill:var(--red);font:700 15px var(--f-mono)">?</text>'+
+    '<line x1="20" y1="92" x2="40" y2="92" style="stroke:var(--ink-soft);stroke-width:1.5;stroke-dasharray:4 4"/>'+
+    '<line x1="260" y1="92" x2="280" y2="92" style="stroke:var(--ink-soft);stroke-width:1.5;stroke-dasharray:4 4"/></svg>';
+  var FIG = { piggy: PIGGY, roof: ROOF };
+
+  var Q = [
+    { scene:'Канцтовары', topic:'сдача', skill:'Десятичные дроби', grade:5, type:'num', unit:'₪', answer:22.7, rightText:'22,70 ₪',
+      text:'Ты покупаешь 3 тетради по 7,50 ₪ и ручку за 4,80 ₪. Платишь купюрой 50 ₪. Сколько сдачи тебе дадут?',
+      card:{kind:'ticket', title:'Чек', rows:[['Тетрадь × 3','по 7,50 ₪'],['Ручка','4,80 ₪'],['Оплачено','50,00 ₪'],['Сдача','?']]},
+      explain:'Тетради: 3 × 7,50 = 22,50 ₪. Вместе с ручкой: 22,50 + 4,80 = 27,30 ₪. Сдача: 50 − 27,30 = 22,70 ₪. Ответ 37,70 получится, если посчитать только одну тетрадь.' },
+    { scene:'Поход', topic:'масштаб карты', skill:'Масштаб', grade:6, type:'num', unit:'км', answer:3.5,
+      text:'На карте с масштабом 1 : 50 000 от лагеря до озера 7 см. Сколько это километров на самом деле?',
+      card:{kind:'plain', title:'Карта маршрута', rows:[['Масштаб','1 : 50 000'],['На карте','7 см'],['На местности','?']]},
+      explain:'1 см на карте — это 50 000 см на местности, то есть 500 м. 7 см — это 7 × 500 = 3500 м = 3,5 км. Ответ 35 получится, если ошибиться при переводе сантиметров в километры: в километре 100 000 см.' },
+    { scene:'Распродажа', topic:'скидка на скидку', skill:'Проценты', grade:6, type:'mc',
+      options:['234 ₪','243 ₪','252 ₪','270 ₪'], answer:1,
+      text:'Кроссовки стоят 360 ₪. На них скидка 25%, а по карте магазина — ещё 10% от новой цены. Сколько ты заплатишь?',
+      card:{kind:'ticket', title:'Ценник', rows:[['Цена','360 ₪'],['Скидка','−25%'],['По карте','ещё −10%'],['К оплате','?']]},
+      explain:'После первой скидки: 360 − 25% = 360 × 0,75 = 270 ₪. Вторая скидка считается уже от 270: 270 × 0,9 = 243 ₪. Ответ 234 получится, если сложить скидки в 35%: так нельзя, ведь 10% берутся от новой, меньшей цены.' },
+    { scene:'Такси', topic:'уравнение', skill:'Линейные уравнения', grade:7, type:'num', unit:'км', answer:15,
+      text:'Такси берёт 12 ₪ за посадку и 3 ₪ за каждый километр. Поездка стоила 57 ₪. Сколько километров ты проехал?',
+      card:{kind:'plain', title:'Тариф такси', rows:[['Посадка','12 ₪'],['Каждый км','3 ₪'],['Итого','57 ₪'],['Километров','?']]},
+      explain:'Пусть x — число километров. Тогда 12 + 3x = 57, 3x = 45, x = 15 км. Ответ 19 получится, если забыть про плату за посадку и разделить 57 на 3.' },
+    { scene:'Копилка', topic:'график', skill:'Линейная функция', grade:7, type:'num', unit:'нед.', answer:12, figure:'piggy',
+      text:'Ты копишь на наушники за 600 ₪. На графике — сколько денег в копилке. Если откладывать так же, через сколько недель от начала наберётся нужная сумма?',
+      explain:'По графику за 4 недели сумма выросла со 120 до 280 ₪, то есть на 160 ₪, а это 40 ₪ в неделю. Формула: y = 120 + 40x. Решаем 120 + 40x = 600: 40x = 480, x = 12 недель. Ответ 15 получится, если забыть про 120 ₪, которые были в начале.' },
+    { scene:'Пересылка', topic:'степени', skill:'Степени', grade:7, type:'mc',
+      options:['15','81','243','729'], answer:2,
+      text:'Ты отправляешь сообщение 3 друзьям — это 1-й круг. Каждый, кто получил, пересылает его 3 новым людям. Сколько человек получит сообщение в 5-м круге?',
+      card:{kind:'plain', title:'Цепочка', rows:[['1-й круг','3 человека'],['2-й круг','9 человек'],['5-й круг','?']]},
+      explain:'В каждом круге людей в 3 раза больше: 3, 9, 27, 81, 243. Это 3⁵ = 243. Ответ 15 получится, если умножить 3 на 5 вместо возведения в степень, а 729 = 3⁶ — если посчитать на круг больше.' },
+    { scene:'Крыша', topic:'углы', skill:'Углы треугольника', grade:7, type:'num', unit:'°', answer:35, figure:'roof',
+      text:'У дома симметричная двускатная крыша: оба ската одинаковые. Угол у конька — 110°. Под каким углом скат наклонён к горизонтали?',
+      explain:'Фасад крыши — равнобедренный треугольник. Сумма углов треугольника 180°, на два одинаковых угла у основания остаётся 180 − 110 = 70°. Каждый из них 70 : 2 = 35°. Ответ 70 получится, если забыть поделить пополам.' },
+    { scene:'Дорога в школу', topic:'медиана', skill:'Медиана и среднее', grade:7, type:'mc',
+      options:['16,4 мин','14 мин','19 мин','11 мин'], answer:1,
+      text:'Ты записывал, сколько минут идёшь до школы. В четверг ждал друга, поэтому вышло долго. Чему равна медиана этих чисел?',
+      card:{kind:'plain', title:'Заметки · дорога', rows:[['Пн','12 мин'],['Вт','15 мин'],['Ср','11 мин'],['Чт','30 мин'],['Пт','14 мин']]},
+      explain:'Медиана — число посередине, когда значения стоят по порядку: 11, 12, 14, 15, 30. Посередине 14. 16,4 — это среднее арифметическое: один долгий четверг тянет его вверх, поэтому медиана лучше описывает обычный день. 11 получится, если взять середину списка, не отсортировав его.' },
+    { scene:'Лестница', topic:'теорема Пифагора', skill:'Теорема Пифагора', grade:8, type:'num', unit:'м', answer:2.4,
+      text:'Лестницу длиной 2,6 м прислонили к стене. Нижний конец стоит в 1 м от стены. На какой высоте верхний конец касается стены?',
+      card:{kind:'plain', title:'Лестница у стены', rows:[['Длина лестницы','2,6 м'],['От стены до низа','1 м'],['Высота','?']]},
+      explain:'Стена, пол и лестница образуют прямоугольный треугольник, лестница — гипотенуза. h² = 2,6² − 1² = 6,76 − 1 = 5,76, h = 2,4 м. Ответ 1,6 получится, если вычесть длины, а не их квадраты.' },
+    { scene:'Грядка', topic:'площадь', skill:'Квадратные уравнения', grade:8, type:'mc',
+      options:['4 м','5 м','8 м','8,5 м'], answer:1,
+      text:'Нужна прямоугольная грядка площадью 40 м², у которой длина на 3 м больше ширины. Какой должна быть ширина?',
+      card:{kind:'plain', title:'План огорода', rows:[['Площадь','40 м²'],['Длина','на 3 м больше ширины'],['Ширина','?']]},
+      explain:'Пусть ширина x, тогда длина x + 3 и x(x + 3) = 40. Подходит x = 5: 5 × 8 = 40. Ширина 5 м, длина 8 м. Ответ 8,5 получится, если перепутать площадь с периметром: 2(x + x + 3) = 40.' }
+  ];
+
+  function $(s){ return document.querySelector(s); }
+  var scr = { start: $('#screen-start'), quiz: $('#screen-quiz'), result: $('#screen-result') };
+  function fresh(keep){
+    return { screen:'start', name: keep ? keep.name : '', grade: 7, idx:0, answers:[], startedAt:0, finishedAt:0, draft:'', sel:null };
+  }
+  var state = fresh();
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(n){ return Number(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }).replace('-', '−'); }
+  function parseNum(raw){
+    var t = String(raw).replace(/[\s ]/g,'').replace(/[−–—]/g,'-').replace(',', '.');
+    var m = t.match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : null;
+  }
+  function plural(n, one, few, many){
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return one;
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+    return many;
+  }
+
+  /* ---------- start ---------- */
+  function renderStart(){
+    $('#scenes').innerHTML = Q.map(function(q, i){
+      return '<li><span class="n">'+pad(i+1)+'</span><b>'+q.scene+'</b><span>'+q.topic+'</span></li>';
+    }).join('');
+    $('#name').value = state.name;
+  }
+  $('#name').addEventListener('input', function(e){ state.name = e.target.value; });
+  $('#startBtn').addEventListener('click', function(){
+    state.name = $('#name').value.trim();
+    state.idx = 0; state.answers = []; state.draft = ''; state.sel = null;
+    state.startedAt = Date.now(); state.finishedAt = 0;
+    go('quiz');
+  });
+
+  /* ---------- quiz ---------- */
+  function cardHTML(c){
+    if (!c) return '';
+    var rows = c.rows.map(function(r){
+      var v = r[1] === '?' ? '<mark class="q">?</mark>' : r[1];
+      return '<div class="row"><dt>'+r[0]+'</dt><dd>'+v+'</dd></div>';
+    }).join('');
+    return '<div class="card card--'+c.kind+'"><div class="card-title">'+c.title+'</div><dl>'+rows+'</dl></div>';
+  }
+
+  function renderQuiz(anim){
+    var q = Q[state.idx];
+    var segs = Q.map(function(_, i){ return '<span class="'+(i < state.idx ? 'done' : (i === state.idx ? 'now' : ''))+'"></span>'; }).join('');
+    var answer;
+    if (q.type === 'num'){
+      answer = '<label class="num-label" for="ans">Ответ</label><div class="num">'+
+        (q.neg ? '<button type="button" class="sign" id="sign" aria-label="Поменять знак плюс или минус">+/−</button>' : '')+
+        '<input id="ans" type="text" inputmode="'+(q.neg ? 'text' : 'decimal')+'" autocomplete="off" enterkeyhint="done" placeholder="число" value="'+esc(state.draft)+'"><span class="unit">'+q.unit+'</span></div>';
+    } else {
+      answer = '<div class="opts" role="group" aria-label="Варианты ответа">'+q.options.map(function(o, i){
+        return '<button type="button" class="opt" data-opt="'+i+'" aria-pressed="'+(state.sel === i)+'"><span class="letter">'+LETTERS[i]+'</span><span>'+o+'</span></button>';
+      }).join('')+'</div>';
+    }
+    scr.quiz.innerHTML =
+      '<div class="qhead"><span class="count">Задача '+(state.idx+1)+'<span> из '+Q.length+'</span></span><div class="bar" aria-hidden="true">'+segs+'</div></div>'+
+      '<article class="sheet'+(anim ? ' enter' : '')+'">'+
+        '<div class="scene">'+pad(state.idx+1)+' · '+q.scene+'</div>'+
+        '<h2 class="qtext">'+q.text+'</h2>'+
+        (q.figure ? FIG[q.figure] : '')+
+        cardHTML(q.card)+
+        answer+
+        '<p class="hint" id="qHint" aria-live="polite"></p>'+
+        '<div class="actions"><button type="button" class="btn btn-primary" id="submit">'+(state.idx === Q.length-1 ? 'Завершить' : 'Ответить')+'</button><button type="button" class="btn btn-ghost" id="skip">Не знаю</button></div>'+
+      '</article>'+
+      '<p class="fineprint center">Правильные ответы и разбор покажем в конце.</p>';
+    var inp = $('#ans');
+    if (inp && window.matchMedia && window.matchMedia('(pointer:fine)').matches){ try { inp.focus({ preventScroll:true }); } catch(e){} }
+  }
+  function hint(t){ var h = $('#qHint'); if (h) h.textContent = t; }
+
+  function submit(skip){
+    var q = Q[state.idx], rec;
+    if (skip){
+      rec = { skipped:true, correct:false, shown:'Не знаю' };
+    } else if (q.type === 'num'){
+      var v = parseNum($('#ans').value);
+      if (v === null){ hint('Впиши число или нажми «Не знаю»'); return; }
+      rec = { value:v, correct: Math.abs(v - q.answer) < 1e-9, shown: fmt(v)+(q.unit === '°' || q.unit === '%' ? '' : S)+q.unit };
+    } else {
+      if (state.sel === null){ hint('Выбери вариант или нажми «Не знаю»'); return; }
+      rec = { value:state.sel, correct: state.sel === q.answer, shown: q.options[state.sel] };
+    }
+    state.answers[state.idx] = rec; state.draft = ''; state.sel = null;
+    if (state.idx < Q.length - 1){ state.idx++; renderQuiz(true); window.scrollTo(0, 0); }
+    else { state.finishedAt = Date.now(); go('result'); }
+  }
+
+  scr.quiz.addEventListener('click', function(e){
+    var opt = e.target.closest('.opt');
+    if (opt){
+      state.sel = +opt.dataset.opt;
+      Array.prototype.forEach.call(scr.quiz.querySelectorAll('.opt'), function(o){ o.setAttribute('aria-pressed', String(+o.dataset.opt === state.sel)); });
+      hint(''); return;
+    }
+    if (e.target.closest('#sign')){
+      var inp = $('#ans'), v = inp.value.trim();
+      inp.value = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, '') : '−' + v;
+      state.draft = inp.value; hint(''); return;
+    }
+    if (e.target.closest('#submit')) submit(false);
+    else if (e.target.closest('#skip')) submit(true);
+  });
+  scr.quiz.addEventListener('input', function(e){ if (e.target.id === 'ans'){ state.draft = e.target.value; hint(''); } });
+  scr.quiz.addEventListener('keydown', function(e){ if (e.target.id === 'ans' && e.key === 'Enter'){ e.preventDefault(); submit(false); } });
+
+  /* ---------- result ---------- */
+  var FIRST = 5, TOP = 8;
+  function analyse(){
+    var rows = Q.map(function(q, i){ return { q:q, i:i, a: state.answers[i] || { correct:false, skipped:true, shown:'Не знаю' } }; });
+    var ok = function(r){ return r.a.correct; };
+    var score = rows.filter(ok).length;
+    var G = 7;
+    var inProg = rows.filter(function(r){ return r.q.grade <= G; });
+    var gaps = inProg.filter(function(r){ return !r.a.correct; });
+    var ahead = rows.filter(function(r){ return r.q.grade > G; });
+    var level = null;
+    for (var g = FIRST; g <= TOP; g++){
+      var it = rows.filter(function(r){ return r.q.grade <= g; });
+      if (it.filter(ok).length >= 0.75 * it.length) level = g;
+    }
+    var all = level === TOP && score === Q.length;
+    var levelText = level === null ? 'ниже '+FIRST+' класса' : (all ? TOP+' класс и выше' : '≈ '+level+' класс');
+    var mins = state.startedAt && state.finishedAt ? Math.max(1, Math.round((state.finishedAt - state.startedAt) / 60000)) : null;
+    return { rows:rows, score:score, G:G, inProg:inProg, inProgOk: inProg.filter(ok).length, gaps:gaps,
+             aheadOk: ahead.filter(ok).length, aheadMiss: ahead.filter(function(r){ return !r.a.correct; }),
+             level:level, all:all, levelText:levelText, mins:mins };
+  }
+
+  function barcode(seed){
+    var s = seed % 233280, h = '';
+    for (var i = 0; i < 54; i++){
+      s = (s * 9301 + 49297) % 233280; var w = 1 + Math.floor(s / 233280 * 3);
+      s = (s * 9301 + 49297) % 233280; var g = 1 + Math.floor(s / 233280 * 2);
+      h += '<i style="width:'+w+'px;margin-right:'+g+'px"></i>';
+    }
+    return h;
+  }
+
+  function renderResult(){
+    var R = analyse();
+    var d = new Date(state.finishedAt || Date.now());
+    var date = d.toLocaleDateString('ru-RU');
+    var time = d.toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' });
+    var gradeTxt = String(R.G);
+    var gradeOf = 'до '+R.G+' класса включительно';
+    var name = state.name ? esc(state.name) : '';
+
+    var items = R.rows.map(function(r){
+      var cls = r.a.correct ? 'ok' : (r.a.skipped ? 'skip' : 'bad');
+      var mark = r.a.correct ? '✓' : (r.a.skipped ? '—' : '✗');
+      var lbl = r.a.correct ? 'решено' : (r.a.skipped ? 'пропущено' : 'ошибка');
+      return '<li><span class="r-name">'+r.q.skill+'</span><span class="r-dots"></span><span class="r-g">'+r.q.grade+S+'кл</span><span class="r-mark '+cls+'" aria-label="'+lbl+'">'+mark+'</span></li>';
+    }).join('');
+
+    var p1 = 'Решено <b>'+R.score+' из '+Q.length+'</b>. ' + (R.level === null
+      ? 'Начать стоит с основ: десятичные дроби, проценты и масштаб.'
+      : (R.all ? 'Решены все задачи, включая темы '+TOP+' класса.' : 'Уверенно решаются задачи примерно на уровне <b>'+R.level+' класса</b>.'));
+    var p2 = 'По программе '+gradeOf+' в тесте '+R.inProg.length+' '+plural(R.inProg.length,'задача','задачи','задач')+', решено '+R.inProgOk+'.'
+      + (R.aheadOk ? ' Сверх программы решено ещё '+R.aheadOk+'.' : '');
+    var p3 = R.gaps.length === 0
+      ? 'Пробелов по программе своего класса нет. На уроках можно брать задачи сложнее и проходить следующие темы заранее.'
+      : (R.gaps.length <= 2
+        ? 'Пробелов немного, но на эти темы опираются следующие. Их лучше закрыть сейчас.'
+        : 'Пробелов несколько. Они будут мешать в новых темах, поэтому начинать стоит с них.');
+
+    var gapsHTML = R.gaps.length
+      ? '<p class="sub">Что подтянуть</p><ul class="chips">'+R.gaps.map(function(r){ return '<li class="chip chip--gap">'+r.q.skill+'</li>'; }).join('')+'</ul>' : '';
+    var nextHTML = R.aheadMiss.length
+      ? '<p class="sub">Следующие темы</p><ul class="chips">'+R.aheadMiss.map(function(r){ return '<li class="chip chip--next">'+r.q.skill+'</li>'; }).join('')+'</ul><p class="note">Это нормально: такие задачи проходят в 8 классе.</p>' : '';
+
+    var ctaTitle = R.gaps.length ? 'Закроем пробелы на уроках' : 'Пойдём дальше программы';
+    var ctaText = R.gaps.length
+      ? 'Разберём именно эти темы на понятных задачах, шаг за шагом. Напишите нам, подберём время и формат занятий.'
+      : 'База на месте, можно двигаться быстрее. Напишите нам, подберём время и формат занятий.';
+
+    var msg = [
+      'Здравствуйте! Хотим записаться на уроки математики.',
+      'Прошли проверку «Математика в жизни · 7 класс»: '+R.score+' из '+Q.length+', уровень '+R.levelText+'.',
+      'Ученик: '+(state.name ? state.name+', ' : '')+gradeTxt+' класс.',
+      R.gaps.length ? 'Подтянуть: '+R.gaps.map(function(r){ return r.q.skill.toLowerCase(); }).join(', ')+'.' : 'Пробелов по программе нет, хотим идти дальше.'
+    ].join('\n');
+
+    var review = R.rows.map(function(r){
+      var cls = r.a.correct ? 'ok' : (r.a.skipped ? 'skip' : 'bad');
+      var mark = r.a.correct ? '✓' : (r.a.skipped ? '—' : '✗');
+      var right = r.q.rightText ? r.q.rightText : r.q.type === 'num' ? fmt(r.q.answer)+(r.q.unit === '°' || r.q.unit === '%' ? '' : S)+r.q.unit : r.q.options[r.q.answer];
+      return '<details class="rv"><summary><span class="rv-n">'+pad(r.i+1)+'</span><span class="rv-t"><b>'+r.q.scene+'</b> <span>· '+r.q.skill.toLowerCase()+'</span></span><span class="rv-m '+cls+'">'+mark+'</span></summary>'+
+        '<div class="rv-body"><p class="rv-q">'+r.q.text+'</p><p class="rv-a">Твой ответ: <b>'+esc(r.a.shown)+'</b><br>Правильный ответ: <b>'+right+'</b></p><p>'+r.q.explain+'</p></div></details>';
+    }).join('');
+
+    scr.result.innerHTML =
+      '<h1 class="res-title">'+(name ? name+', вот' : 'Вот')+' твой чек</h1>'+
+      '<p class="res-sub">Результат проверки, пробелы и разбор каждой задачи.</p>'+
+      '<div class="receipt-shadow"><div class="receipt-clip"><div class="receipt zz">'+
+        '<div class="r-center"><div class="r-brand">MATHTERFUL</div><div>ПРОВЕРКА «МАТЕМАТИКА В ЖИЗНИ»</div><div>7 КЛАСС</div></div>'+
+        '<div class="r-sep"></div>'+
+        '<div class="r-meta"><span>'+date+' '+time+'</span><span>ЧЕК №'+pad(d.getDate())+pad(d.getMonth()+1)+'</span></div>'+
+        '<div class="r-meta"><span>Ученик: '+(name || '—')+'</span><span>Класс: '+gradeTxt+'</span></div>'+
+        '<div class="r-sep"></div>'+
+        '<ul class="r-items">'+items+'</ul>'+
+        '<div class="r-sep"></div>'+
+        '<div class="r-total"><span>ИТОГО</span><span>'+R.score+' / '+Q.length+'</span></div>'+
+        '<div class="r-line"><span>УРОВЕНЬ</span><span>'+R.levelText+'</span></div>'+
+        (R.mins ? '<div class="r-line"><span>ВРЕМЯ</span><span>'+R.mins+' мин</span></div>' : '')+
+        '<div class="r-sep"></div>'+
+        '<div class="r-barcode" aria-hidden="true">'+barcode(R.score * 97 + R.G * 13 + d.getDate())+'</div>'+
+        '<div class="r-foot">СПАСИБО! ЖДЁМ НА УРОКЕ</div>'+
+      '</div></div></div>'+
+      '<div class="sheet summary"><h2 class="block-title">Что это значит</h2><p>'+p1+'</p><p>'+p2+'</p><p>'+p3+'</p>'+gapsHTML+nextHTML+'</div>'+
+      '<div class="cta"><h2>'+ctaTitle+'</h2><p>'+ctaText+'</p>'+
+        '<label for="msg">Сообщение с результатом</label><textarea id="msg" readonly rows="6"></textarea>'+
+        '<div class="cta-actions">'+
+          '<a class="btn btn-cta" id="wa" href="https://wa.me/'+CONFIG.whatsapp+'" target="_blank" rel="noopener">WhatsApp</a>'+
+          '<a class="btn btn-cta-alt" id="tg" href="https://t.me/'+CONFIG.telegram+'" target="_blank" rel="noopener">Telegram</a>'+
+          '<button type="button" class="linkbtn" id="copy">Скопировать сообщение</button>'+
+        '</div>'+
+        '<p class="status" id="copyStatus" aria-live="polite">В WhatsApp текст подставится сам. Для Telegram он скопируется, останется вставить его в чат.</p>'+
+        '<div class="handles"><span>WhatsApp: '+CONFIG.whatsappLabel+'</span><span>Telegram: @'+CONFIG.telegram+'</span></div>'+
+      '</div>'+
+      '<div class="sheet review"><h2 class="block-title" style="margin:16px 0 4px">Разбор задач</h2>'+review+'</div>'+
+      '<div class="after"><button type="button" class="btn btn-ghost btn-wide" id="again">Пройти ещё раз</button>'+
+      '<p class="fineprint center">Это быстрая проверка из 10 задач для 7 класса. Если какую-то тему ещё не проходили в школе — ничего страшного, в разборе всё объяснено. Классы указаны примерно: программы в разных странах отличаются. Точную картину покажет первый урок.</p></div>';
+
+    $('#msg').value = msg;
+    $('#wa').href = 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg);
+  }
+
+  function setStatus(t){ var s = $('#copyStatus'); if (s) s.textContent = t; }
+  function copyMsg(){
+    var ta = $('#msg'); if (!ta) return;
+    var text = ta.value;
+    function fallback(){
+      var ok = false;
+      try { ta.focus(); ta.select(); ok = document.execCommand('copy'); } catch(e){}
+      setStatus(ok ? 'Сообщение скопировано. Вставьте его в чат.' : 'Текст выделен, скопируйте его вручную.');
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ setStatus('Сообщение скопировано. Вставьте его в чат.'); }, fallback);
+        return;
+      }
+    } catch(e){}
+    fallback();
+  }
+  scr.result.addEventListener('click', function(e){
+    if (e.target.closest('#tg') || e.target.closest('#copy')) copyMsg();
+    else if (e.target.closest('#again')){ state = fresh(state); go('start'); }
+  });
+
+  /* ---------- navigation ---------- */
+  function go(name){
+    state.screen = name;
+    for (var k in scr) scr[k].hidden = (k !== name);
+    if (name === 'start') renderStart();
+    if (name === 'quiz') renderQuiz(true);
+    if (name === 'result') renderResult();
+    window.scrollTo(0, 0);
+  }
+
+  try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(function(){ return { state: state }; }); } catch(e){}
+  function boot(data){
+    if (data && data.state && data.state.screen){
+      var s = fresh(); for (var k in data.state) s[k] = data.state[k]; state = s;
+    }
+    go(state.screen);
+  }
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
+})();
+</script>
+
+</body></html>
